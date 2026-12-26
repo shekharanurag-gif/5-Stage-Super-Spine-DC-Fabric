@@ -1,0 +1,26 @@
+---
+- name: Ping every lo0 from every switch
+  hosts: fabric
+  gather_facts: false
+
+  vars_prompt:
+    - name: my_user
+      prompt: Username
+      private: false
+    - name: my_password
+      prompt: Password
+
+  tasks:
+    - name: Ping each lo0
+      juniper.device.ping:
+        host: "{{ ansible_host }}"
+        user: "{{ my_user }}"
+        passwd: "{{ my_password }}"
+        timeout: 60
+        dest: "{{ hostvars[item].lo0.split('/')[0] }}"
+        source: "{{ lo0.split('/')[0] }}"
+        count: 3
+      loop: "{{ groups['fabric'] }}"
+      when: item != inventory_hostname
+      loop_control:
+        label: "{{ inventory_hostname }} to {{ item }}"
