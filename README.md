@@ -164,6 +164,6 @@ Then load the matching file from [`configs/`](configs) on each leaf.
 
 `Data centre design` · `BGP` · `EVPN-VXLAN` · `Junos` · `Ansible` · `NETCONF` · `ESI multihoming` · `Linux networking` · `Troubleshooting`
 
-**YOUR NAME** · [LinkedIn](https://www.linkedin.com/in/YOUR-PROFILE) · [Email](mailto:YOUR-EMAIL)
+**ANURAG SHEKHAR** · [LinkedIn](www.linkedin.com/in/anurag2235) · [Email](shekharanurag2235@gmail.com)
 
 </div>
