@@ -1,9 +1,3 @@
-<div align="center">
-
-<img src="assets/hero.jpg" alt="EVPN-VXLAN fabric: ten switches in three tiers with two servers" width="100%">
-<img width="1249" height="766" alt="image" src="https://github.com/user-attachments/assets/2448832f-3ee7-4951-9773-d9e9160dd676" />
-
-
 # EVPN-VXLAN Data Centre Fabric
 
 **A three-tier Clos fabric on Juniper vEX, from the first IP address to multihomed servers.**<br>
@@ -14,6 +8,11 @@ Addressing and underlay automated with Ansible, and tested before the overlay we
 ![BGP](https://img.shields.io/badge/BGP-eBGP%20%2B%20iBGP-0A7EA4?style=for-the-badge)
 ![EVPN](https://img.shields.io/badge/EVPN-VXLAN-F5A623?style=for-the-badge)
 ![Multihoming](https://img.shields.io/badge/ESI-All--Active-8E5BD0?style=for-the-badge)
+
+<div align="center">
+
+<img src="assets/hero.jpg" alt="EVPN-VXLAN fabric: ten switches in three tiers with two servers" width="100%">
+<img width="1249" height="766" alt="image" src="https://github.com/user-attachments/assets/2448832f-3ee7-4951-9773-d9e9160dd676" />
 
 | **10** | **16** | **16** | **6** | **4** |
 |:---:|:---:|:---:|:---:|:---:|
