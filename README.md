@@ -1,6 +1,8 @@
 <div align="center">
 
 <img src="assets/hero.jpg" alt="EVPN-VXLAN fabric: ten switches in three tiers with two servers" width="100%">
+<img width="1249" height="766" alt="image" src="https://github.com/user-attachments/assets/2448832f-3ee7-4951-9773-d9e9160dd676" />
+
 
 # EVPN-VXLAN Data Centre Fabric
 
