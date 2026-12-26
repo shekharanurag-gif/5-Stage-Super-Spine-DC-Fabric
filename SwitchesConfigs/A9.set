@@ -1,0 +1,53 @@
+# A9: leaf, AS 65009, management 100.123.51.10
+
+# automation access
+set system services netconf ssh
+
+# interfaces
+set interfaces lo0 unit 0 family inet address 10.255.0.9/32
+set interfaces ge-0/0/1 unit 0 family inet address 10.1.5.1/31
+set interfaces ge-0/0/2 unit 0 family inet address 10.1.6.1/31
+
+# underlay: eBGP, sharing loopbacks only
+set policy-options policy-statement SEND-LO0 term 1 from protocol direct
+set policy-options policy-statement SEND-LO0 term 1 from route-filter 10.255.0.0/24 orlonger
+set policy-options policy-statement SEND-LO0 term 1 then accept
+set routing-options router-id 10.255.0.9
+set routing-options autonomous-system 65009
+set protocols bgp group FABRIC type external
+set protocols bgp group FABRIC export SEND-LO0
+set protocols bgp group FABRIC neighbor 10.1.5.0 peer-as 65005
+set protocols bgp group FABRIC neighbor 10.1.6.0 peer-as 65006
+
+# overlay: iBGP EVPN, full mesh
+set protocols bgp group overlay type internal
+set protocols bgp group overlay local-address 10.255.0.9
+set protocols bgp group overlay family evpn signaling
+set protocols bgp group overlay local-as 9000
+set protocols bgp group overlay neighbor 10.255.0.7
+set protocols bgp group overlay neighbor 10.255.0.8
+set protocols bgp group overlay neighbor 10.255.0.10
+
+# EVPN and VXLAN
+set protocols evpn encapsulation vxlan
+set protocols evpn default-gateway no-gateway-community
+set protocols evpn extended-vni-list all
+set switch-options vtep-source-interface lo0.0
+set switch-options route-distinguisher 10.255.0.9:1
+set switch-options vrf-target target:9000:1
+set vlans VLAN10 vlan-id 10
+set vlans VLAN10 l3-interface irb.10
+set vlans VLAN10 vxlan vni 10010
+
+# distributed gateway
+set interfaces irb unit 10 family inet address 31.0.0.9/24 virtual-gateway-address 31.0.0.1
+set interfaces irb unit 10 virtual-gateway-v4-mac 00:00:00:00:22:22
+set interfaces irb unit 10 virtual-gateway-accept-data
+
+# ESI multihoming to the server
+set chassis aggregated-devices ethernet device-count 11
+set interfaces ge-0/0/0 ether-options 802.3ad ae10
+set interfaces ae10 esi 00:02:02:02:02:02:02:02:02:02
+set interfaces ae10 esi all-active
+set interfaces ae10 unit 0 family ethernet-switching interface-mode access
+set interfaces ae10 unit 0 family ethernet-switching vlan members VLAN10

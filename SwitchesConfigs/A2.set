@@ -1,0 +1,24 @@
+# A2: super spine, AS 65002, management 100.123.51.3
+
+# automation access
+set system services netconf ssh
+
+# interfaces
+set interfaces lo0 unit 0 family inet address 10.255.0.2/32
+set interfaces ge-0/0/0 unit 0 family inet address 10.1.2.0/31
+set interfaces ge-0/0/1 unit 0 family inet address 10.1.2.2/31
+set interfaces ge-0/0/2 unit 0 family inet address 10.1.2.4/31
+set interfaces ge-0/0/3 unit 0 family inet address 10.1.2.6/31
+
+# underlay: eBGP, sharing loopbacks only
+set policy-options policy-statement SEND-LO0 term 1 from protocol direct
+set policy-options policy-statement SEND-LO0 term 1 from route-filter 10.255.0.0/24 orlonger
+set policy-options policy-statement SEND-LO0 term 1 then accept
+set routing-options router-id 10.255.0.2
+set routing-options autonomous-system 65002
+set protocols bgp group FABRIC type external
+set protocols bgp group FABRIC export SEND-LO0
+set protocols bgp group FABRIC neighbor 10.1.2.1 peer-as 65004
+set protocols bgp group FABRIC neighbor 10.1.2.3 peer-as 65003
+set protocols bgp group FABRIC neighbor 10.1.2.5 peer-as 65005
+set protocols bgp group FABRIC neighbor 10.1.2.7 peer-as 65006
