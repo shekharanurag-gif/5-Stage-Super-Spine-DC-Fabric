@@ -1,0 +1,42 @@
+---
+- name: Configure IPs on every switch
+  hosts: fabric
+  gather_facts: false
+
+  vars_prompt:
+    - name: my_user
+      prompt: Username
+      private: false
+    - name: my_password
+      prompt: Password
+
+  vars:
+    my_config: |
+      set interfaces lo0 unit 0 family inet address {{ lo0 }}
+      {% if ge0 is defined %}
+      set interfaces ge-0/0/0 unit 0 family inet address {{ ge0 }}
+      {% endif %}
+      {% if ge1 is defined %}
+      set interfaces ge-0/0/1 unit 0 family inet address {{ ge1 }}
+      {% endif %}
+      {% if ge2 is defined %}
+      set interfaces ge-0/0/2 unit 0 family inet address {{ ge2 }}
+      {% endif %}
+      {% if ge3 is defined %}
+      set interfaces ge-0/0/3 unit 0 family inet address {{ ge3 }}
+      {% endif %}
+
+  tasks:
+    - name: Push the IP addresses
+      juniper.device.config:
+        host: "{{ ansible_host }}"
+        user: "{{ my_user }}"
+        passwd: "{{ my_password }}"
+        timeout: 300
+        load: set
+        lines: "{{ my_config.splitlines() }}"
+      register: result
+
+    - name: Show what changed
+      ansible.builtin.debug:
+        var: result.diff_lines
